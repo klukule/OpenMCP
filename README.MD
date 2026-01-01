@@ -17,8 +17,8 @@ Set of open-source recreations of client-side MCP modules for the Unreal Tournam
 | McpProfileSys | Released | Fully implemented |
 | UTMcpProfile | Released | Fully implemented |
 | Social | Released | Fully implemented |
-| Vivox | Not implemented | Will be working on it at a later point in time |
-| VivoxToken | Not implemented | Will be working on it at a later point in time |
+| Vivox | Not implemented | Not planned - see note at the end |
+| VivoxToken | Not implemented | Not planned - see note at the end |
 
 ## OnlineSubsystemMcp
 Main online subsystem implementation responsible for interacting with remote services etc.
@@ -89,5 +89,16 @@ UT specific implementation of McpProfileSys
 ## Vivox
 Vivox is a third-party library responsible for voice chat functionality inside UT
 
+> [!NOTE]
+> Won't be implementing this module... After unity bought Vivox few years back they changed structure of SIP URLs used by Vivox making old libraries fundamentally incompatible with new APIs
+> Meanwhile new versions of the Vivox SDK aren't compatible with such old codebase (VC2015) etc. So it's prohibitively large timesink to make this work.
+>
+> For anyone willing to try "Vivox" module simply implements the `UTVoiceChatFeature` and registers itself as `VoiceChat` modular feature
+
 ## VivoxToken
-Secondary module to Vivox uses tokengen to generate necessary join tokens for use with main Vivox library
+Secondary module to Vivox uses tokengen to generate necessary join and login tokens for use with main Vivox library
+
+> [!NOTE]
+> Same reason as Vivox module
+>
+> For anyone willing to try "VivoxToken" module simply implements the `UTVoiceChatTokenFeature` and registers itself as `VoiceChatToken` modular feature
